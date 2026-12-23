@@ -556,6 +556,11 @@ function pmproup_pmpro_confirmation_message($message, $order = null)
 		return $message;
 	}
 	
+	// Only link a page if the order is complete. The new page isn't created until the level is assigned.
+	if ( ! empty( $order->status ) && 'success' !== $order->status ) {
+		return $message;
+	}
+	
 	$user_page_id = pmproup_get_page_for_user( $current_user->ID );
 		
 	if(!empty($user_page_id)){
